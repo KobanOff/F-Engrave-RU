@@ -1,17 +1,50 @@
 name: Build Russian EXE
-on: [push, workflow_dispatch]
+on:
+  push:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [fonts-updated]
+
 jobs:
   build:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install pyclipper pillow pyinstaller
-      - run: python patch_ru.py
-      - run: pyinstaller --onefile --windowed --icon=fengrave.ico --name=f-engrave f-engrave_ru.py
+
+      - name: Install dependencies
+        run: pip install pyclipper pillow pyinstaller fonttools
+
+      - name: Patch and build EXE
+        run: |
+          python patch_ru.py
+          pyinstaller --onefile --windowed --icon=fengrave.ico --name=f-engrave f-engrave_ru.py
+
+      - name: Fetch and convert fonts from TTF-to-CXF-Converter
+        run: |
+          git clone https://github.com temp_fonts
+          mkdir dist\fonts
+          copy temp_fonts\*.ttf dist\fonts\
+          copy temp_fonts\*.TTF dist\fonts\
+          copy temp_fonts\*.otf dist\fonts\
+          copy temp_fonts\*.OTF dist\fonts\
+          python temp_fonts\ttf_to_cxf.py dist\fonts dist\fonts
+
+      - name: Pack full release folder
+        run: |
+          copy potrace.exe dist\
+          copy ttf2cxf_stream.exe dist\
+          copy freetype6.dll dist\
+          copy zlib1.dll dist\
+          copy emblem dist\
+          copy LICENSE.txt dist\
+          copy gpl-3.0.txt dist\
+          copy README.md dist\
+
       - uses: actions/upload-artifact@v4
         with:
           name: F-Engrave-RU
-          path: dist/f-engrave.exe
+          path: dist/
