@@ -1,9 +1,9 @@
 # 🛠️ F-Engrave 1.78 — Русская версия (RU)
 
-[![Build Status](https://github.com)](../../actions)
-![Platform](https://shields.io)
-![License](https://shields.io)
-![Language](https://shields.io)
+[![Build Status](https://github.com/KobanOff/F-Engrave-RU/actions/workflows/main.yml/badge.svg)](../../actions)
+![Platform](https://shields.io/badge/Platform-Windows-0078D6?logo=windows)
+![License](https://shields.io/badge/License-GPLv3-blue.svg)
+![Language](https://shields.io/badge/Language-Русский-green.svg)
 
 Готовая русскоязычная сборка бесплатной утилиты **F-Engrave** (от Scorch Works) для подготовки управляющих программ (G-кода) под фрезерные ЧПУ-станки, лазерные гравёры и перьевые плоттеры.
 
