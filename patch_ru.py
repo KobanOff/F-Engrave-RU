@@ -1,9 +1,9 @@
 import io
 
 r = {
-    'self.units = StringVar()': 'self.units = StringVar()\n        self.units.set("mm")',
+    'self.units = StringVar()': 'self.units = StringVar()\\n        self.units.set("mm")',
     'self.units.set("inch")': 'self.units.set("mm")',
-    'self.ext_char = IntVar()': 'self.ext_char = IntVar()\n        self.ext_char.set(1)',
+    'self.ext_char = IntVar()': 'self.ext_char = IntVar()\\n        self.ext_char.set(1)',
     'self.ext_char.set(0)': 'self.ext_char.set(1)',
     'textvariable=self.units': 'text="мм"',
     'textvariable=self.feed_units': 'text="мм/мин"',
@@ -14,7 +14,7 @@ r = {
     'text="deg"': 'text="град"',
     '"About F-Engrave"': '"О программе F-Engrave"',
     'F-Engrave Version': 'F-Engrave Версия',
-    'By Scorch.': 'Автор: Scorch.\nПеревод интерфейса: KobanOff',
+    'By Scorch.': 'Автор: Scorch.\\nПеревод интерфейса: KobanOff',
     '"Left"': '"Слева"',
     '"Center"': '"По центру"',
     '"Right"': '"Справа"',
