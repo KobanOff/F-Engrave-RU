@@ -25,7 +25,7 @@ jobs:
 
       - name: Fetch and convert fonts from TTF-to-CXF-Converter
         run: |
-          git clone https://github.com temp_fonts
+          git clone https://github.com/KobanOff/TTF-to-CXF-Converter.git temp_fonts
           cd temp_fonts
           python ttf_to_cxf.py
           cd ..
