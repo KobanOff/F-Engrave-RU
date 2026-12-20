@@ -1,5 +1,10 @@
 import io
+
 r = {
+    'self.units = StringVar()': 'self.units = StringVar()\n        self.units.set("mm")',
+    'self.units.set("inch")': 'self.units.set("mm")',
+    'self.ext_char = IntVar()': 'self.ext_char = IntVar()\n        self.ext_char.set(1)',
+    'self.ext_char.set(0)': 'self.ext_char.set(1)',
     'text="Recalculate"': 'text="Пересчитать"',
     'text="Calc V-Carve"': 'text="Расчёт V-грав."',
     'text="Engrave"': 'text="По контуру"',
@@ -158,6 +163,7 @@ r = {
     '"Reading Font File........."': '"Чтение шрифта........."',
     '" Reading Image File........."': '" Чтение изображения........."'
 }
+
 txt = io.open("f-engrave.py", encoding="utf-8", errors="ignore").read()
 for k, v in r.items():
     txt = txt.replace(k, v)
