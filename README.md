@@ -1,6 +1,6 @@
 # 🛠️ F-Engrave 1.78 — Русская версия (RU)
 
-![Build Status](https://github.com)
+[![Build Status](https://github.com)](../../actions)
 ![Platform](https://shields.io)
 ![License](https://shields.io)
 ![Language](https://shields.io)
