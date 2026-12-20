@@ -1,18 +1,20 @@
 import io
 
 r = {
-    'self.units = StringVar()': 'self.units = StringVar()\\n        self.units.set("мм")',
-    'self.units.set("inch")': 'self.units.set("мм")',
-    'self.units.set(\'inch\')': 'self.units.set("мм")',
-    'self.units.set("mm")': 'self.units.set("мм")',
-    'self.units.get() == "mm"': 'self.units.get() in ("mm", "мм")',
-    'self.units.get() == \'mm\'': 'self.units.get() in ("mm", "мм")',
-    'self.units_feed.set("mm/min")': 'self.units_feed.set("мм/мин")',
-    'self.units_feed.set("in/min")': 'self.units_feed.set("мм/мин")',
+    'self.units = StringVar()': 'self.units = StringVar()\\n        self.units.set("mm")',
+    'self.units.set("inch")': 'self.units.set("mm")',
+    'self.units.set(\'inch\')': 'self.units.set("mm")',
+    'self.units.set("in")': 'self.units.set("mm")',
+    'self.units.set(\'in\')': 'self.units.set("mm")',
     'self.ext_char = IntVar()': 'self.ext_char = IntVar()\\n        self.ext_char.set(1)',
     'self.ext_char.set(0)': 'self.ext_char.set(1)',
     'self.justify.set("Left")': 'self.justify.set("Center")',
     'self.origin.set("Default")': 'self.origin.set("Mid-Center")',
+    'textvariable = self.units': 'text="мм"',
+    'textvariable=self.units': 'text="мм"',
+    'textvariable = self.units_feed': 'text="мм/мин"',
+    'textvariable=self.units_feed': 'text="мм/мин"',
+    'in/min': 'мм/мин',
     'text="in"': 'text="мм"',
     'text="mm"': 'text="мм"',
     'text="deg"': 'text="град"',
@@ -20,7 +22,7 @@ r = {
     '"F-Engrave Version %s\\n"': '"F-Engrave Ru Version %s\\n\\n"',
     'F-Engrave V1.': 'F-Engrave Ru V1.',
     '"By Scorch.\\n"': '"Автор: Scorch.\\n"',
-    'https://www.scorchworks.com/': (
+    'https://scorchworks.com': (
         'https:\\x2f\\x2fwww\\x2escorchworks\\x2ecom\\x2f\\n\\n'
         'Русская локализация: KobanOff\\n'
         'kobanoff@mail\\x2eru\\n'
