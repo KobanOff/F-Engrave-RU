@@ -37,6 +37,7 @@ r = {
     'text="Font Files:"': 'text="Шрифты:"',
         '"F-Engrave"': '"Вас\\nприветствует\\nF-Engrave\\nрусский"',
     'LiberationMono-Bold.ttf': 'GOSTgraverB.ttf',
+        'font_files.sort()': 'font_files.sort(key=lambda f: (0 if f.upper().endswith(".TTF") else 1, f.lower()))',
     'Bounding Box (WxH) =': 'Габариты (Ш×В) =',
     'text="Text Font Properties:"': 'text="Параметры шрифта:"',
     'text="Image Properties:"': 'text="Параметры графики:"',
