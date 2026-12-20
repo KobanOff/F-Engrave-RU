@@ -192,8 +192,8 @@ r = {
     '"No Image Loaded"': '"Изображение не загружено"',
     '" Calculating........."': '" Вычисление........."',
     '"Reading Font File........."': '"Чтение шрифта........."',
-    '" Reading Image File........."': '" Чтение изображения........."'
-    r'"V-Bit\nDiameter"': r'"Диаметр\nгравёра"',
+    '" Reading Image File........."': '" Чтение изображения........."',
+        r'"V-Bit\nDiameter"': r'"Диаметр\nгравёра"',
     '"V-Bit Angle"': '"Угол гравёра"',
     'self.yscale.set("2.0")': 'self.yscale.set("20.0")',
     'self.zsafe.set("0.25")': 'self.zsafe.set("5.0")',
