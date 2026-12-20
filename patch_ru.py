@@ -4,10 +4,11 @@ r = {
     'text="Calc V-Carve"': 'text="Расчёт V-грав."',
     'text="Engrave"': 'text="Гравировка"',
     'text="V-Carve"': 'text="V-гравировка"',
-    'text="Input Text:"': 'text="Текст для гравировки:"',
+    'text="Input Text:"': 'text="Текст:"',
     'text="Show All Font Characters"': 'text="Все символы шрифта"',
     'text="Font Files:"': 'text="Файлы шрифтов:"',
     '"Welcome to F-Engrave"': '"Добро пожаловать в F-Engrave"',
+    'Bounding Box (WxH) =': 'Габариты (ШxВ) =',
     'text="Text Font Properties:"': 'text="Свойства шрифта:"',
     'text="Image Properties:"': 'text="Свойства изображения:"',
     'text="Text Height"': 'text="Высота текста"',
@@ -161,4 +162,3 @@ txt = io.open("f-engrave.py", encoding="utf-8", errors="ignore").read()
 for k, v in r.items():
     txt = txt.replace(k, v)
 io.open("f-engrave_ru.py", "w", encoding="utf-8").write(txt)
-
