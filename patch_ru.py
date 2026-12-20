@@ -5,6 +5,8 @@ r = {
     'self.units.set("inch")': 'self.units.set("mm")',
     'self.ext_char = IntVar()': 'self.ext_char = IntVar()\\n        self.ext_char.set(1)',
     'self.ext_char.set(0)': 'self.ext_char.set(1)',
+    'self.justify.set("Left")': 'self.justify.set("Center")',
+    'self.origin.set("Default")': 'self.origin.set("Mid-Center")',
     'textvariable=self.units': 'text="мм"',
     'textvariable=self.feed_units': 'text="мм/мин"',
     'textvariable=self.units_feed': 'text="мм/мин"',
