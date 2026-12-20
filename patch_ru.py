@@ -1,7 +1,7 @@
 import io
 
 r = {
-    'self.units = StringVar()': 'self.units = StringVar()\\n        self.units.set("mm")',
+    'self.units = StringVar()': 'self.units = StringVar()\n        self.units.set("mm")',
     'self.units.set("inch")': 'self.units.set("mm")',
     'self.units.set(\'inch\')': 'self.units.set("mm")',
     'self.units.set("in")': 'self.units.set("mm")',
@@ -20,9 +20,9 @@ r = {
     'text="deg"': 'text="град"',
     '"About F-Engrave"': '"О программе F-Engrave Ru"',
     '"F-Engrave Version %s\\n"': '"F-Engrave Ru Version %s\\n\\n"',
-    'F-Engrave V1.': 'F-Engrave Ru V1.',
+    'F-Engrave V': 'F-Engrave Ru V',
     '"By Scorch.\\n"': '"Автор: Scorch.\\n"',
-    'https://scorchworks.com': (
+    'https://www.scorchworks.com': (
         'https:\\x2f\\x2fwww\\x2escorchworks\\x2ecom\\x2f\\n\\n'
         'Русская локализация: KobanOff\\n'
         'kobanoff@mail\\x2eru\\n'
@@ -35,7 +35,8 @@ r = {
     'text="Input Text:"': 'text="Текст:"',
     'text="Show All Font Characters"': 'text="Все символы шрифта"',
     'text="Font Files:"': 'text="Шрифты:"',
-    '"F-Engrave\\n"': '"Вас\\nприветствует\\nF-Engrave\\nрусский\\n"',
+        '"F-Engrave"': '"Вас\\nприветствует\\nF-Engrave\\nрусский"',
+    'LiberationMono-Bold.ttf': 'GOSTgraverB.ttf',
     'Bounding Box (WxH) =': 'Габариты (Ш×В) =',
     'text="Text Font Properties:"': 'text="Параметры шрифта:"',
     'text="Image Properties:"': 'text="Параметры графики:"',
