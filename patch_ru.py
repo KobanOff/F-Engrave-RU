@@ -21,7 +21,7 @@ r = {
     'F-Engrave Version': 'F-Engrave Ru Version',
     'F-Engrave V1.': 'F-Engrave Ru V1.',
     'By Scorch.': 'Автор: Scorch.',
-    'https://www.scorchworks.com/': 'https://scorchworks.com локализация: KobanOff\\nkobanoff@mail.ru\\nhttps://github.com',
+    'https://scorchworks.com': 'https://scorchworks.com локализация: KobanOff\\nkobanoff@mail.ru\\nhttps://github.com',
     'https://scorchworks.com': 'https://scorchworks.com локализация: KobanOff\\nkobanoff@mail.ru\\nhttps://github.com',
     '"Left"': '"Слева"',
     '"Center"': '"По центру"',
