@@ -14,7 +14,7 @@ r = {
     '("About F-Engrave"': '("О программе F-Engrave"',
     'F-Engrave Version': 'F-Engrave Версия',
     'By Scorch.': 'Автор: Scorch.',
-    'https://scorchworks.com': 'https://scorchworks.com интерфейса: KobanOff',
+    'https://scorchworks.com': 'https://scorchworks.com интерфейса: KobanOff\\nkobanoff@mail.ru\\nhttps://github.com/KobanOff',
     '"Left"': '"Слева"',
     '"Center"': '"По центру"',
     '"Right"': '"Справа"',
