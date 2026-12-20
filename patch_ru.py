@@ -44,6 +44,7 @@ r = {
         'font_files.sort()': 'font_files.sort(key=lambda f: (0 if f.upper().endswith(".TTF") else 1, f.lower()))',
         'self.fontfile = font_files[0]': 'self.fontfile = "EUR_E_Italic.cxf" if "EUR_E_italic.cxf" in font_files else font_files[0]',
         'self.fontfile = self.font_files[0]': 'self.fontfile = "EUR_E__Italic.cxf" if "EUR_E__Italic.cxf" in self.font_files else self.font_files[0]',
+        'self.Listbox_1.select_set(0)': 'self.Listbox_1.select_set(font_files.index("EUR_E__Italic.cxf") if "EUR_E__Italic.cxf" in font_files else 0)',
     'Bounding Box (WxH) =': 'Габариты (Ш×В) =',
         '" %s " % self.units.get()': '" мм "',
     'text="Text Font Properties:"': 'text="Параметры шрифта:"',
@@ -192,6 +193,13 @@ r = {
     '" Calculating........."': '" Вычисление........."',
     '"Reading Font File........."': '"Чтение шрифта........."',
     '" Reading Image File........."': '" Чтение изображения........."'
+        '"V-Bit\\nDiameter"': '"Диаметр\\nгравёра"',
+    '"V-Bit Angle"': '"Угол гравёра"',
+    'self.yscale.set("2.0")': 'self.yscale.set("20.0")',
+    'self.zsafe.set("0.25")': 'self.zsafe.set("5.0")',
+    'self.zcut.set("-0.005")': 'self.zcut.set("-0.2")',
+    'self.feedrate.set("5.0")': 'self.feedrate.set("300.0")',
+
 }
 txt = io.open("f-engrave.py", encoding="utf-8", errors="ignore").read()
 for k, v in r.items():
@@ -201,14 +209,12 @@ potrace_map = (
     '"Слева": "left", "Меньшинство": "minority", "Большинство": "majority", "Случайно": "random"}'
 )
 txt = txt.replace(
-    '("black", "white", "right", "left", "minority", "majority", "random")',
-    '("Чёрный", "Белый", "Справа", "Слева", "Меньшинство", "Большинство", "Случайно")'
-)
-txt = txt.replace(
-    "('black', 'white', 'right', 'left', 'minority', 'majority', 'random')",
-    "('Чёрный', 'Белый', 'Справа', 'Слева', 'Меньшинство', 'Большинство', 'Случайно')"
+    'self.turnpolicy, "black", "white", "right", "left", "minority", "majority", "random"',
+    'self.turnpolicy, "Чёрный", "Белый", "Справа", "Слева", "Меньшинство", "Большинство", "Случайно"'
 )
 txt = txt.replace('self.turnpolicy.set("minority")', 'self.turnpolicy.set("Меньшинство")')
-txt = txt.replace("self.turnpolicy.set('minority')", "self.turnpolicy.set('Меньшинство')")
 txt = txt.replace('self.turnpolicy.get()', f'{potrace_map}.get(self.turnpolicy.get(), self.turnpolicy.get())')
+txt = txt.replace('app.justify.set("Center")', 'app.justify.set("Центр")')
+txt = txt.replace('app.origin.set("Mid-Center")', 'app.origin.set("Центр")')
 io.open("f-engrave_ru.py", "w", encoding="utf-8").write(txt)
+
