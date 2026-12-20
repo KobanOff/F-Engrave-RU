@@ -1,10 +1,10 @@
 import io
 
 r = {
-    'self.units = StringVar()': 'self.units = StringVar()\n        self.units.set("mm")',
+    'self.units = StringVar()': 'self.units = StringVar()\\n        self.units.set("mm")',
     'self.units.set("inch")': 'self.units.set("mm")',
     'self.units.set(\'inch\')': 'self.units.set("mm")',
-    'self.ext_char = IntVar()': 'self.ext_char = IntVar()\n        self.ext_char.set(1)',
+    'self.ext_char = IntVar()': 'self.ext_char = IntVar()\\n        self.ext_char.set(1)',
     'self.ext_char.set(0)': 'self.ext_char.set(1)',
     'self.justify.set("Left")': 'self.justify.set("Center")',
     'self.origin.set("Default")': 'self.origin.set("Mid-Center")',
@@ -16,13 +16,16 @@ r = {
     'text="in"': 'text="мм"',
     'text="mm"': 'text="мм"',
     'text="deg"': 'text="град"',
-    'About F-Engrave': 'О программе F-Engrave Ru',
-    'F-Engrave Version %s\\n': 'F-Engrave Ru Version %s\\n\\n',
-    'F-Engrave Version': 'F-Engrave Ru Version',
+    '"About F-Engrave"': '"О программе F-Engrave Ru"',
+    '"F-Engrave Version %s\\n"': '"F-Engrave Ru Version %s\\n\\n"',
     'F-Engrave V1.': 'F-Engrave Ru V1.',
-    'By Scorch.': 'Автор: Scorch.',
-    'https://scorchworks.com': 'https://scorchworks.com локализация: KobanOff\\nkobanoff@mail.ru\\nhttps://github.com',
-    'https://scorchworks.com': 'https://scorchworks.com локализация: KobanOff\\nkobanoff@mail.ru\\nhttps://github.com',
+    '"By Scorch.\\n"': '"Автор: Scorch.\\n"',
+    'https://www.scorchworks.com/': (
+        'https:\\x2f\\x2fwww\\x2escorchworks\\x2ecom\\x2f\\n\\n'
+        'Русская локализация: KobanOff\\n'
+        'kobanoff@mail\\x2eru\\n'
+        'https:\\x2f\\x2fgithub\\x2ecom\\x2fKobanOff\\x2fF-Engrave-RU'
+    ),
     '"Left"': '"Слева"',
     '"Center"': '"По центру"',
     '"Right"': '"Справа"',
@@ -45,7 +48,6 @@ r = {
     'text="Show All Font Characters"': 'text="Все символы шрифта"',
     'text="Font Files:"': 'text="Шрифты:"',
     '"F-Engrave\\n"': '"Вас\\nприветствует\\nF-Engrave\\nрусский\\n"',
-    "'F-Engrave'": "'Вас\\nприветствует\\nF-Engrave\\nрусский'",
     'Bounding Box (WxH) =': 'Габариты (Ш×В) =',
     'text="Text Font Properties:"': 'text="Параметры шрифта:"',
     'text="Image Properties:"': 'text="Параметры графики:"',
