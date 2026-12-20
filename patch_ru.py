@@ -200,10 +200,7 @@ potrace_map = (
     '{"Чёрный": "black", "Белый": "white", "Справа": "right", '
     '"Слева": "left", "Меньшинство": "minority", "Большинство": "majority", "Случайно": "random"}'
 )
-txt = txt.replace(
-    '["black", "white", "right", "left", "minority", "majority", "random"]',
-    '["Чёрный", "Белый", "Справа", "Слева", "Меньшинство", "Большинство", "Случайно"]'
-)
-txt = txt.replace('self.turnpolicy.set("minority")', 'self.turnpolicy.set("Меньшинство")')
+for en, ru in [("black", "Чёрный"), ("white", "Белый"), ("right", "Справа"), ("left", "Слева"), ("minority", "Меньшинство"), ("majority", "Большинство"), ("random", "Случайно")]:
+    txt = txt.replace(f'"{en}"', f'"{ru}"').replace(f"'{en}'", f"'{ru}'")
 txt = txt.replace('self.turnpolicy.get()', f'{potrace_map}.get(self.turnpolicy.get(), self.turnpolicy.get())')
 io.open("f-engrave_ru.py", "w", encoding="utf-8").write(txt)
