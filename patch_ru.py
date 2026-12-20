@@ -43,6 +43,7 @@ r = {
     'LiberationMono-Bold.ttf': 'GOSTgraverB.ttf',
         'font_files.sort()': 'font_files.sort(key=lambda f: (0 if f.upper().endswith(".TTF") else 1, f.lower()))',
         'self.fontfile = font_files[0]': 'self.fontfile = "EUR_E_Italic.cxf" if "EUR_E_italic.cxf" in font_files else font_files[0]',
+        'self.fontfile = self.font_files[0]': 'self.fontfile = "EUR_E__Italic.cxf" if "EUR_E__Italic.cxf" in self.font_files else self.font_files[0]',
     'Bounding Box (WxH) =': 'Габариты (Ш×В) =',
         '" %s " % self.units.get()': '" мм "',
     'text="Text Font Properties:"': 'text="Параметры шрифта:"',
@@ -192,8 +193,17 @@ r = {
     '"Reading Font File........."': '"Чтение шрифта........."',
     '" Reading Image File........."': '" Чтение изображения........."'
 }
-
 txt = io.open("f-engrave.py", encoding="utf-8", errors="ignore").read()
 for k, v in r.items():
     txt = txt.replace(k, v)
+potrace_map = (
+    '{"Чёрный": "black", "Белый": "white", "Справа": "right", '
+    '"Слева": "left", "Меньшинство": "minority", "Большинство": "majority", "Случайно": "random"}'
+)
+txt = txt.replace(
+    '["black", "white", "right", "left", "minority", "majority", "random"]',
+    '["Чёрный", "Белый", "Справа", "Слева", "Меньшинство", "Большинство", "Случайно"]'
+)
+txt = txt.replace('self.turnpolicy.set("minority")', 'self.turnpolicy.set("Меньшинство")')
+txt = txt.replace('self.turnpolicy.get()', f'{potrace_map}.get(self.turnpolicy.get(), self.turnpolicy.get())')
 io.open("f-engrave_ru.py", "w", encoding="utf-8").write(txt)
